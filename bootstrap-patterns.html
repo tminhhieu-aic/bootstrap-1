@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- BẮT BUỘC: thẻ viewport giúp trang responsive đúng trên điện thoại -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Patterns | DailyScope</title>
+  <!-- Bootstrap 5.3 qua CDN. Đây là file CSS DUY NHẤT của trang này (không có style.css, không có <style>) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!--
+    HƯỚNG DẪN SỬ DỤNG FILE NÀY
+    - Đặt file này cùng thư mục với folder images/ (lấy từ DailyScope starter ZIP).
+    - Mở bằng trình duyệt, kéo thay đổi độ rộng cửa sổ và quan sát nhãn breakpoint ở góc dưới bên phải.
+    - Bạn chỉ cần SỬA NỘI DUNG (chữ, ảnh) và thử ĐỔI CLASS. Đừng xóa cấu trúc HTML.
+    - 7 mẫu bên dưới chính là 7 "viên gạch" để ghép thành trang DailyScope.
+  -->
+
+  <!-- ========== NHÃN HIỂN THỊ BREAKPOINT HIỆN TẠI ==========
+       Chỉ dùng class display (d-none, d-sm-inline...) để hiện/ẩn từng nhãn theo độ rộng màn hình.
+       d-none d-md-inline d-lg-none  =>  "ẩn mặc định, hiện từ md trở lên, ẩn lại từ lg trở lên"  =>  chỉ hiện ở md.
+       position-fixed bottom-0 end-0 m-3  =>  ghim cố định ở góc dưới bên phải. -->
+  <div class="position-fixed bottom-0 end-0 m-3 z-3">
+    <span class="badge text-bg-dark fs-6">
+      <span class="d-sm-none">xs (&lt; 576px)</span>
+      <span class="d-none d-sm-inline d-md-none">sm (≥ 576px)</span>
+      <span class="d-none d-md-inline d-lg-none">md (≥ 768px)</span>
+      <span class="d-none d-lg-inline d-xl-none">lg (≥ 992px)</span>
+      <span class="d-none d-xl-inline d-xxl-none">xl (≥ 1200px)</span>
+      <span class="d-none d-xxl-inline">xxl (≥ 1400px)</span>
+    </span>
+  </div>
+
+  <!-- Phần giới thiệu -->
+  <div class="container py-4 border-bottom">
+    <h1 class="h2 fw-bold">Bootstrap Patterns</h1>
+    <p class="text-body-secondary mb-0">
+      Seven layout patterns used to build the DailyScope homepage. Resize your browser and watch what changes.
+    </p>
+  </div>
+
+
+  <!-- ============================================================
+       PATTERN 1: HEADER BAR (flex: trái - phải)
+       ============================================================ -->
+  <section class="container py-4 border-bottom">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 1</p>
+    <h2 class="h4 fw-bold">Header bar: brand on the left, links on the right</h2>
+    <p class="text-body-secondary">Flexbox utilities only. No grid needed.</p>
+
+    <!-- d-flex: bật flexbox
+         justify-content-between: đẩy 2 phần tử ra hai đầu
+         align-items-center: căn giữa theo chiều dọc
+         py-3: padding trên/dưới -->
+    <div class="d-flex justify-content-between align-items-center py-3">
+      <span class="fw-bold fs-3 text-danger">DailyScope</span>
+      <!-- gap-3: khoảng cách giữa các link -->
+      <div class="d-flex gap-3 small fw-semibold">
+        <a href="#" class="text-reset text-decoration-none">Latest</a>
+        <a href="#" class="text-reset text-decoration-none">Sign in</a>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng: flex-wrap cho phép link tự xuống dòng khi hết chỗ
+         border-top/border-bottom + border-2 + border-dark: viền trên/dưới dày 2px màu tối -->
+    <nav class="d-flex flex-wrap gap-3 border-top border-bottom border-2 border-dark py-2 small fw-bold">
+      <a class="text-danger text-decoration-none" href="#">Home</a>
+      <a class="text-reset text-decoration-none" href="#">World</a>
+      <a class="text-reset text-decoration-none" href="#">Business</a>
+      <a class="text-reset text-decoration-none" href="#">Technology</a>
+      <a class="text-reset text-decoration-none" href="#">Science</a>
+      <a class="text-reset text-decoration-none" href="#">Culture</a>
+      <a class="text-reset text-decoration-none" href="#">Lifestyle</a>
+      <a class="text-reset text-decoration-none" href="#">Opinion</a>
+    </nav>
+  </section>
+
+
+  <!-- ============================================================
+       PATTERN 2: HAI CỘT 8 / 4 (xếp dọc khi màn hình nhỏ)
+       Đây là khung xương của cả trang DailyScope.
+       ============================================================ -->
+  <section class="container py-4 border-bottom">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 2</p>
+    <h2 class="h4 fw-bold">Two columns: main (8) + sidebar (4)</h2>
+    <p class="text-body-secondary">Side by side from <code>lg</code> (992px) and up. Stacked below that.</p>
+
+    <!-- QUY TẮC: container > row > col
+         row: một hàng gồm 12 phần
+         g-4: khoảng cách (gutter) giữa các cột
+         col-12 col-lg-8: rộng 12/12 ở màn nhỏ (xếp dọc), rộng 8/12 từ lg trở lên
+         col-12 col-lg-4: 4/12 từ lg trở lên.  8 + 4 = 12 -->
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <!-- h-100: cao bằng cột bên cạnh -->
+        <div class="p-4 bg-body-tertiary h-100">Main content (col-lg-8)</div>
+      </div>
+      <div class="col-12 col-lg-4">
+        <div class="p-4 bg-body-secondary h-100">Sidebar (col-lg-4)</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PATTERN 3: NHIỀU BREAKPOINT TRÊN CÙNG MỘT CỘT
+       ============================================================ -->
+  <section class="container py-4 border-bottom">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 3</p>
+    <h2 class="h4 fw-bold">Several breakpoints at once</h2>
+    <p class="text-body-secondary">
+      1 per row on phones, 2 per row from <code>sm</code>, 4 per row from <code>lg</code>.
+    </p>
+
+    <!-- Class áp dụng "từ breakpoint đó trở lên" (mobile-first, giống min-width trong media query).
+         col-12        : mặc định (xs) = 1 ô / hàng
+         col-sm-6      : từ 576px  = 2 ô / hàng
+         col-lg-3      : từ 992px  = 4 ô / hàng (3/12) -->
+    <div class="row g-3">
+      <div class="col-12 col-sm-6 col-lg-3"><div class="p-3 text-bg-primary text-center">1</div></div>
+      <div class="col-12 col-sm-6 col-lg-3"><div class="p-3 text-bg-success text-center">2</div></div>
+      <div class="col-12 col-sm-6 col-lg-3"><div class="p-3 text-bg-warning text-center">3</div></div>
+      <div class="col-12 col-sm-6 col-lg-3"><div class="p-3 text-bg-danger text-center">4</div></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PATTERN 4: ẢNH + CHỮ (cạnh nhau từ md, xếp dọc khi nhỏ hơn)
+       Dùng cho "Lead story".
+       ============================================================ -->
+  <section class="container py-4 border-bottom">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 4</p>
+    <h2 class="h4 fw-bold">Image + text (stacks on small screens)</h2>
+    <p class="text-body-secondary">Side by side from <code>md</code> (768px) and up.</p>
+
+    <article class="row g-3">
+      <div class="col-12 col-md-6">
+        <!-- position-relative: để đặt nhãn "SPECIAL REPORT" đè lên ảnh -->
+        <div class="position-relative">
+          <!-- ratio ratio-4x3: khung có tỉ lệ cố định 4:3, KHÔNG cần viết chiều cao bằng CSS.
+               object-fit-cover: ảnh phủ kín khung, bị cắt bớt thay vì méo. -->
+          <div class="ratio ratio-4x3">
+            <img src="images/urban-flood.png" class="object-fit-cover" alt="A motorcyclist navigating a flooded city street">
+          </div>
+          <!-- position-absolute top-0 start-0: góc trên bên trái; m-2: cách mép một chút -->
+          <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">SPECIAL REPORT</span>
+        </div>
+      </div>
+      <!-- d-flex flex-column justify-content-center: căn giữa nội dung chữ theo chiều dọc -->
+      <div class="col-12 col-md-6 d-flex flex-column justify-content-center">
+        <div class="text-danger fw-bold small text-uppercase">World <span class="text-secondary">·</span> 12 min read</div>
+        <!-- h2 = kích thước chữ của thẻ h2 nhưng giữ đúng ngữ nghĩa h1. lh-sm: giãn dòng hẹp -->
+        <h3 class="h2 fw-bold lh-sm">When extreme rain puts the modern city to the test</h3>
+        <p class="text-body-secondary">Flooded streets are renewing the debate over drainage, infrastructure and how cities can adapt to more extreme weather.</p>
+        <div class="small text-body-secondary">By <b>Amelia Carter</b> · 2 hours ago</div>
+      </div>
+    </article>
+  </section>
+
+
+  <!-- ============================================================
+       PATTERN 5: ẢNH NHỎ + CHỮ (luôn nằm cạnh nhau)
+       Dùng cho "Editor's Picks".
+       ============================================================ -->
+  <section class="container py-4 border-bottom">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 5</p>
+    <h2 class="h4 fw-bold">Thumbnail list: small image + text</h2>
+    <p class="text-body-secondary">Always side by side, even on a phone (col-4 + col-8).</p>
+
+    <div class="row">
+      <div class="col-12 col-md-8 col-lg-5">
+
+        <!-- Tiêu đề khối: flex + viền dưới đậm -->
+        <div class="d-flex justify-content-between align-items-baseline border-bottom border-2 border-dark pb-2 mb-3">
+          <h3 class="h5 fw-bold m-0">Editor's Picks</h3>
+          <a href="#" class="small text-secondary text-decoration-none">View all</a>
+        </div>
+
+        <!-- Mỗi item: một row lồng bên trong một thẻ <article> có viền.
+             (Đặt border-bottom trên <article>, KHÔNG đặt trên row, vì row có margin âm nên đường kẻ sẽ bị tràn ra hai bên.)
+             col-4 (ảnh) + col-8 (chữ) = 12.  align-items-center: căn giữa theo chiều dọc.
+             pb-3 mb-3 border-bottom: khoảng cách + đường kẻ giữa các item -->
+        <article class="pb-3 mb-3 border-bottom">
+          <div class="row g-3 align-items-center">
+            <div class="col-4">
+              <div class="ratio ratio-4x3"><img src="images/starlink-technology.png" class="object-fit-cover" alt="Starlink satellite internet equipment"></div>
+            </div>
+            <div class="col-8">
+              <div class="text-danger fw-bold small text-uppercase">Technology</div>
+              <h4 class="h6 fw-semibold lh-sm">Satellite internet moves closer to everyday life</h4>
+              <span class="small text-body-secondary">45 minutes ago</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="pb-3 mb-3 border-bottom">
+          <div class="row g-3 align-items-center">
+            <div class="col-4">
+              <div class="ratio ratio-4x3"><img src="images/innovation-campus.png" class="object-fit-cover" alt="A modern research and innovation campus"></div>
+            </div>
+            <div class="col-8">
+              <div class="text-danger fw-bold small text-uppercase">Science</div>
+              <h4 class="h6 fw-semibold lh-sm">Inside a new hub for research and innovation</h4>
+              <span class="small text-body-secondary">1 hour ago</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item cuối: bỏ border-bottom và mb-3 -->
+        <article>
+          <div class="row g-3 align-items-center">
+            <div class="col-4">
+              <div class="ratio ratio-4x3"><img src="images/banking-service.png" class="object-fit-cover" alt="A bank employee assisting a customer"></div>
+            </div>
+            <div class="col-8">
+              <div class="text-danger fw-bold small text-uppercase">Business</div>
+              <h4 class="h6 fw-semibold lh-sm">Banks rethink the customer experience</h4>
+              <span class="small text-body-secondary">3 hours ago</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PATTERN 6: CARD DỌC (hai card cao bằng nhau)
+       Dùng cho "Latest Stories".
+       ============================================================ -->
+  <section class="container py-4 border-bottom">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 6</p>
+    <h2 class="h4 fw-bold">Vertical cards of equal height</h2>
+    <p class="text-body-secondary">Two cards (7 + 5) from <code>md</code> and up. Stacked below that.</p>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-7">
+        <!-- card h-100: card cao bằng cột (hai card luôn bằng nhau dù chữ dài ngắn khác nhau)
+             border-0: bỏ viền mặc định của card cho giống báo mạng -->
+        <div class="card h-100 border-0">
+          <div class="ratio ratio-16x9">
+            <img src="images/interview-profile.png" class="object-fit-cover" alt="A professional taking part in an interview">
+          </div>
+          <!-- px-0: bỏ padding hai bên để chữ thẳng hàng với ảnh -->
+          <div class="card-body px-0">
+            <div class="text-danger fw-bold small text-uppercase">Technology</div>
+            <h3 class="h5 fw-bold lh-sm">The people behind the next generation of public technology</h3>
+            <p class="small text-body-secondary">A conversation about the people, ideas and decisions shaping technology and public service.</p>
+            <div class="small text-body-secondary">By Daniel Kim · 4 hours ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5">
+        <div class="card h-100 border-0">
+          <div class="ratio ratio-16x9">
+            <img src="images/urban-renewal-map.png" class="object-fit-cover" alt="A map showing areas planned for urban renewal">
+          </div>
+          <div class="card-body px-0">
+            <div class="text-danger fw-bold small text-uppercase">Travel</div>
+            <h3 class="h6 fw-bold lh-sm">Mapping the next chapter of urban renewal</h3>
+            <div class="small text-body-secondary">5 hours ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PATTERN 7: HỘP CÓ NỀN + FORM
+       Dùng cho "The Daily Briefing" (newsletter).
+       ============================================================ -->
+  <section class="container py-4 mb-5">
+    <p class="text-danger fw-bold small text-uppercase mb-1">Pattern 7</p>
+    <h2 class="h4 fw-bold">Box with background + form</h2>
+    <p class="text-body-secondary">Spacing, colour, border and form components.</p>
+
+    <div class="row">
+      <div class="col-12 col-md-8 col-lg-5">
+        <!-- bg-body-tertiary: nền xám nhạt | p-4: padding | border-top border-danger border-3: viền trên đỏ dày 3 -->
+        <section class="bg-body-tertiary p-4 border-top border-danger border-3">
+          <span class="text-danger fw-bold small text-uppercase">The Daily Briefing</span>
+          <h3 class="h4 fw-bold mt-2">Make sense of the day.</h3>
+          <p class="small text-body-secondary">Get our editors' essential stories and ideas in your inbox every morning.</p>
+
+          <!-- Form dọc: d-flex flex-column gap-2 -->
+          <form class="d-flex flex-column gap-2">
+            <!-- form-control: ô nhập liệu kiểu Bootstrap, tự rộng 100% -->
+            <input type="email" class="form-control" placeholder="Your email address">
+            <!-- btn btn-danger: nút màu đỏ -->
+            <button type="button" class="btn btn-danger">Sign me up</button>
+          </form>
+          <small class="d-block mt-2 text-body-secondary">By subscribing, you agree to our terms.</small>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

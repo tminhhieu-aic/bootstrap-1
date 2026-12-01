@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyScope | News, Ideas, Perspectives</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="brand" href="#"><img class="brand-logo" src="images/dailyscope-logo.png" alt="DailyScope – News, Ideas, Perspectives"></a>
+      <div class="header-actions"><a href="#">Latest</a><a href="#">Sign in</a>
+          <button class="menu-toggle" onclick="toggleMenu()">
+            ☰
+          </button>
+      </div>
+    </div>
+    <nav id="navLinks" class="main-nav"><a class="active" href="#">Home</a><a href="#">World</a><a href="#">Business</a><a href="#">Technology</a><a href="#">Science</a><a href="#">Culture</a><a href="#">Lifestyle</a><a href="#">Opinion</a></nav>
+  </header>
+  <main class="page-wrap">
+    <div class="breaking"><strong>BREAKING</strong><span>Global leaders announce a new climate research partnership</span><a href="#">Read story →</a></div>
+    <section class="lead-layout">
+      <article class="lead-story">
+        <div class="lead-image image image-city"><img class="article-photo" src="images/urban-flood.png" alt="A motorcyclist navigating a flooded city street"></div>
+        <div class="lead-copy"><div class="eyebrow">WORLD <span>·</span> 12 MIN READ</div><h1>When extreme rain puts the modern city to the test</h1><p>Flooded streets are renewing the debate over drainage, infrastructure and how cities can adapt to more extreme weather.</p><div class="byline">By <b>Amelia Carter</b> <span>·</span> 2 hours ago</div></div>
+      </article>
+      <aside class="lead-side">
+        <div class="side-heading"><h2>Editor's Picks</h2><a href="#">View all</a></div>
+        <article class="pick-item"><div class="thumb image image-chip"><img class="article-photo" src="images/starlink-technology.png" alt="Starlink satellite internet equipment"></div><div><div class="eyebrow">TECHNOLOGY</div><h3>Satellite internet moves closer to everyday life</h3><span class="meta">45 minutes ago</span></div></article>
+        <article class="pick-item"><div class="thumb image image-ocean"><img class="article-photo" src="images/innovation-campus.png" alt="A modern research and innovation campus"></div><div><div class="eyebrow">SCIENCE</div><h3>Inside a new hub for research and innovation</h3><span class="meta">1 hour ago</span></div></article>
+        <article class="pick-item"><div class="thumb image image-market"><img class="article-photo" src="images/banking-service.png" alt="A bank employee assisting a customer"></div><div><div class="eyebrow">BUSINESS</div><h3>Banks rethink the customer experience</h3><span class="meta">3 hours ago</span></div></article>
+      </aside>
+    </section>
+    <section class="content-layout">
+      <div class="main-column">
+        <div class="section-heading"><h2>Latest Stories</h2><a href="#">More stories →</a></div>
+        <div class="story-feature-row">
+          <article class="story-card wide-card"><div class="card-image image image-robot"><img class="article-photo" src="images/interview-profile.png" alt="A professional taking part in an interview"></div><div class="card-body"><div class="eyebrow">TECHNOLOGY</div><h3>The people behind the next generation of public technology</h3><p>A conversation about the people, ideas and decisions shaping technology and public service.</p><div class="meta">By Daniel Kim · 4 hours ago</div></div></article>
+          <article class="story-card compact-card"><div class="card-image image image-train"><img class="article-photo" src="images/urban-renewal-map.png" alt="A map showing areas planned for urban renewal"></div><div class="card-body"><div class="eyebrow">TRAVEL</div><h3>Mapping the next chapter of urban renewal</h3><div class="meta">5 hours ago</div></div></article>
+        </div>
+
+      </div>
+      <aside class="right-column">
+        <section class="newsletter"><span class="newsletter-kicker">THE DAILY BRIEFING</span><h2>Make sense of the day.</h2><p>Get our editors' essential stories and ideas in your inbox every morning.</p><form><input type="email" placeholder="Your email address"><button type="button">Sign me up</button></form><small>By subscribing, you agree to our terms.</small></section>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="#"><img class="brand-logo" src="images/dailyscope-logo-footer.png" alt="DailyScope – News, Ideas, Perspectives"></a><div class="footer-links"><a href="#">About us</a><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div></div><div class="footer-bottom"><span>© 2026 DailyScope Media. All rights reserved.</span><span>Independent journalism. Every day.</span></div></footer>
+</body>
+</html>
+
+<script>
+  function toggleMenu() {
+    document
+      .getElementById("navLinks")
+      .classList.toggle("active");
+  }
+</script>
